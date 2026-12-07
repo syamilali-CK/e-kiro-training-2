@@ -2,15 +2,19 @@
 
 import uuid
 from datetime import date, datetime
+from email.utils import parseaddr
 from enum import StrEnum
 from typing import Annotated, Any
+
 from zoneinfo import ZoneInfo
 
+from email_validator import EmailNotValidError, validate_email
+
 from pydantic import (
+    AfterValidator,
     AliasChoices,
     BaseModel,
     ConfigDict,
-    EmailStr,
     Field,
     StringConstraints,
     ValidationError,
@@ -272,10 +276,18 @@ class Role(StrEnum):
     ADMINISTRATOR = "administrator"
 
 
+def _check_email(value: str) -> str:
+    # test_environment=True accepts reserved domains such as example.com (fictional data).
+    try:
+        return validate_email(parseaddr(value)[1], check_deliverability=False, test_environment=True).normalized
+    except EmailNotValidError as exc:
+        raise ValueError(str(exc)) from exc
+
+
 class LoginIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    email: EmailStr
+    email: Annotated[str, AfterValidator(_check_email)]
     password: Annotated[str, Field(min_length=1, max_length=1024)]
 
 
