@@ -1,0 +1,22 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+
+# Uploaded or generated documents (never commit real documents)
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
