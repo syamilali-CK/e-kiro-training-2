@@ -1,0 +1,3 @@
+Fictional sample letter for training.
+To whom it may concern: this letter supports an inheritance case registration.
+No identity details are included.

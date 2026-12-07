@@ -66,3 +66,50 @@ def install_log_filter() -> None:
         for handler in logger.handlers:
             if not any(isinstance(f, RedactingFilter) for f in handler.filters):
                 handler.addFilter(flt)
+
+
+_document_logger = logging.getLogger("app.documents")
+
+
+def _log_document_event(event: str, document_id: Any, case_id: Any, document_type: Any) -> None:
+    """Log only event type, ids and Document_Type. Never pass file names, values or IC numbers."""
+    _document_logger.info(
+        "event=%s document_id=%s case_id=%s document_type=%s",
+        event,
+        document_id if document_id is not None else "-",
+        case_id,
+        getattr(document_type, "value", document_type),
+    )
+
+
+def log_document_uploaded(document_id: Any, case_id: Any, document_type: Any) -> None:
+    _log_document_event("document_uploaded", document_id, case_id, document_type)
+
+
+def log_document_rejected(case_id: Any, document_type: Any) -> None:
+    """Rejected uploads have no document id."""
+    _log_document_event("document_rejected", None, case_id, document_type)
+
+
+# Kept local (not imported from services/extractor.py) to avoid a circular import.
+# Must match REASONS in services/extractor.py.
+_EXTRACTION_FAILURE_REASONS = frozenset(
+    {"provider_error", "timeout", "invalid_output", "unsupported_file", "input_too_large"}
+)
+
+
+def log_extraction_failed(document_id: Any, case_id: Any, provider: str, reason: str) -> None:
+    """Log a failed extraction. Takes ids, provider name and a reason code only.
+
+    Never pass document text, exception messages or field values. A reason outside
+    the allowed set is replaced with provider_error.
+    """
+    if not isinstance(reason, str) or reason not in _EXTRACTION_FAILURE_REASONS:
+        reason = "provider_error"
+    _document_logger.info(
+        "event=extraction_failed document_id=%s case_id=%s provider=%s reason=%s",
+        document_id,
+        case_id,
+        provider,
+        reason,
+    )

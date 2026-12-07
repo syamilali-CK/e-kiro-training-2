@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import { listWorkQueue } from '../api/cases'
 import { STATUS_LABELS } from '../cases/constants'
 import { formatDate } from './formatDate'
@@ -34,7 +35,15 @@ export function WorkQueuePage() {
             {queue.data.map((q) => (
               <tr key={q.id} data-testid="queue-row" className="border-b">
                 <td className="p-2">{q.reference_number}</td>
-                <td className="p-2">{q.deceased_name}</td>
+                <td className="p-2">
+                  <Link
+                    to="/work-queue/$caseId"
+                    params={{ caseId: q.id }}
+                    className="text-blue-700 underline"
+                  >
+                    {q.deceased_name}
+                  </Link>
+                </td>
                 <td className="p-2">{q.applicant_name}</td>
                 <td className="p-2">{q.status_label || STATUS_LABELS[q.status]}</td>
                 <td className="p-2">{formatDate(q.submitted_at)}</td>

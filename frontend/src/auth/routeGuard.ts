@@ -21,6 +21,14 @@ function normalise(path: string): string {
   return withoutQuery.length > 1 ? withoutQuery.replace(/\/+$/, '') || '/' : withoutQuery
 }
 
+/** Exact paths, plus one detail segment below /my-cases and /work-queue. */
+function ownerOf(p: string): Role | undefined {
+  if (Object.prototype.hasOwnProperty.call(PATH_ROLE, p)) return PATH_ROLE[p]
+  if (/^\/my-cases\/[^/]+$/.test(p)) return 'applicant'
+  if (/^\/work-queue\/[^/]+$/.test(p)) return 'officer'
+  return undefined
+}
+
 /**
  * Pure access decision. `user` is null when there is no session.
  * - no session: only /login is allowed, everything else goes to /login
@@ -34,6 +42,6 @@ export function decideRoute(user: Pick<User, 'role'> | null, path: string): Rout
   }
 
   const home = ROLE_HOME[user.role]
-  const owner = Object.prototype.hasOwnProperty.call(PATH_ROLE, p) ? PATH_ROLE[p] : undefined
+  const owner = ownerOf(p)
   return owner === user.role ? { allow: true } : { redirect: home }
 }

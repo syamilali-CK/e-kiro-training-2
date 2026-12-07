@@ -1,0 +1,59 @@
+{
+  "documents": {
+    "death-certificate-clean.pdf": {
+      "document_type": "death_certificate",
+      "fields": {
+        "full_name": { "value": "Abdul Rahman bin Yusof", "source_text": "Name of deceased: ABDUL RAHMAN BIN YUSOF", "confidence": "High" },
+        "ic_number": { "value": "500101-14-1234", "source_text": "IC No: 500101-14-1234", "confidence": "High" },
+        "date_of_death": { "value": "2026-03-14", "source_text": "Date of death: 14 March 2026", "confidence": "Medium" }
+      },
+      "expected_flags": []
+    },
+    "death-certificate-name-mismatch.jpg": {
+      "document_type": "death_certificate",
+      "fields": {
+        "full_name": { "value": "Ahmad Faizal bin Hassan", "source_text": "Name of deceased: AHMAD FAIZAL BIN HASSAN", "confidence": "High" },
+        "ic_number": { "value": "500101-14-1234", "source_text": "IC No: 500101-14-1234", "confidence": "High" },
+        "date_of_death": { "value": "2026-03-14", "source_text": "Date of death: 14 March 2026", "confidence": "Medium" }
+      },
+      "expected_flags": [ { "kind": "mismatch", "field": "full_name" } ]
+    },
+    "death-certificate-missing-date.pdf": {
+      "document_type": "death_certificate",
+      "fields": {
+        "full_name": { "value": "Abdul Rahman bin Yusof", "source_text": "Name of deceased: ABDUL RAHMAN BIN YUSOF", "confidence": "High" },
+        "ic_number": { "value": "500101-14-1234", "source_text": "IC No: 500101-14-1234", "confidence": "High" }
+      },
+      "expected_flags": [ { "kind": "missing", "field": "date_of_death" } ]
+    },
+    "ic-copy-clean.png": {
+      "document_type": "ic_copy",
+      "fields": {
+        "full_name": { "value": "Abdul Rahman bin Yusof", "source_text": "ABDUL RAHMAN BIN YUSOF", "confidence": "High" },
+        "ic_number": { "value": "500101-14-1234", "source_text": "500101-14-1234", "confidence": "High" }
+      },
+      "expected_flags": []
+    },
+    "ic-copy-ic-mismatch.png": {
+      "document_type": "ic_copy",
+      "fields": {
+        "full_name": { "value": "Abdul Rahman bin Yusof", "source_text": "ABDUL RAHMAN BIN YUSOF", "confidence": "High" },
+        "ic_number": { "value": "600202-10-5678", "source_text": "600202-10-5678", "confidence": "High" }
+      },
+      "expected_flags": [ { "kind": "mismatch", "field": "ic_number" } ]
+    },
+    "ic-copy-low-confidence.jpg": {
+      "document_type": "ic_copy",
+      "fields": {
+        "full_name": { "value": "Abdul Rahman bin Yusof", "source_text": "ABDUL RAHMAN B YUS0F", "confidence": "Low" },
+        "ic_number": { "value": "500101-14-1234", "source_text": "500101-14-1234", "confidence": "High" }
+      },
+      "expected_flags": [ { "kind": "uncertain", "field": "full_name" } ]
+    },
+    "other-letter.txt": {
+      "document_type": "other",
+      "fields": {},
+      "expected_flags": []
+    }
+  }
+}

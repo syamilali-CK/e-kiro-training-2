@@ -12,6 +12,7 @@ from app.errors import register_error_handlers
 from app.logging_utils import install_log_filter
 from app.routers import auth as auth_router
 from app.routers import cases as cases_router
+from app.routers import documents as documents_router
 
 settings = get_settings()
 
@@ -21,6 +22,7 @@ app = FastAPI(title="e-Faraid API")
 register_error_handlers(app)
 app.include_router(auth_router.router)
 app.include_router(cases_router.router)
+app.include_router(documents_router.router)
 
 app.add_middleware(
     CORSMiddleware,

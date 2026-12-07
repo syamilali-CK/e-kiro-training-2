@@ -11,7 +11,9 @@ import { decideRoute } from './auth/routeGuard'
 import { ME_KEY, meQueryOptions } from './auth/session'
 import { Header } from './components/Header'
 import { AdminPage } from './pages/AdminPage'
+import { CaseDetailPage } from './pages/CaseDetailPage'
 import { LoginPage } from './pages/LoginPage'
+import { OfficerCaseViewPage } from './pages/OfficerCaseViewPage'
 import { MyCasesPage } from './pages/MyCasesPage'
 import { WorkQueuePage } from './pages/WorkQueuePage'
 
@@ -76,6 +78,18 @@ const workQueueRoute = createRoute({
   beforeLoad: guard,
   component: WorkQueuePage,
 })
+const caseDetailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/my-cases/$caseId',
+  beforeLoad: guard,
+  component: CaseDetailPage,
+})
+const officerCaseRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/work-queue/$caseId',
+  beforeLoad: guard,
+  component: OfficerCaseViewPage,
+})
 const adminRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/admin',
@@ -94,6 +108,8 @@ const routeTree = rootRoute.addChildren([
   loginRoute,
   myCasesRoute,
   workQueueRoute,
+  caseDetailRoute,
+  officerCaseRoute,
   adminRoute,
   unknownRoute,
 ])

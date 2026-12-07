@@ -29,6 +29,8 @@ services:
         condition: service_healthy
     volumes:
       - ./backend:/app
+      - ./sample-data:/sample-data:ro
+      - uploads:/data/uploads
     expose:
       - "8000"
     healthcheck:
@@ -59,4 +61,5 @@ services:
 
 volumes:
   pgdata:
+  uploads:
   frontend_node_modules:

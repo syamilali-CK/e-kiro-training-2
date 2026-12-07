@@ -176,3 +176,15 @@ def work_queue(db: DbSession) -> list[QueueItem]:
         )
         for case, applicant_name in rows
     ]
+
+
+def get_for_officer(db: DbSession, case_id: uuid.UUID) -> tuple[Case, str]:
+    """A non-draft case and its applicant's name; CaseNotFound for a draft or unknown id."""
+    row = db.execute(
+        select(Case, User.name)
+        .join(User, User.id == Case.created_by)
+        .where(Case.id == case_id, Case.status != CaseStatus.DRAFT.value)
+    ).first()
+    if row is None:
+        raise CaseNotFound()
+    return row[0], row[1]

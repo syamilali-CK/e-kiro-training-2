@@ -52,11 +52,13 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 
   let response: Response
   try {
+    // FormData: let the browser set the multipart Content-Type and boundary.
+    const isFormData = typeof FormData !== 'undefined' && body instanceof FormData
     response = await fetch(`/api${path}`, {
       method,
       credentials: 'same-origin',
-      headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      headers: body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : undefined,
+      body: body === undefined ? undefined : isFormData ? (body as FormData) : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(0, 'Cannot reach the server')

@@ -13,8 +13,18 @@ from app.clock import Clock, get_clock
 from app.db import get_db
 from app.deps import require_role
 from app.models import User
-from app.schemas import CaseIn, CaseOut, CaseSummary, QueueItem, Role
-from app.services import case_service
+from app.schemas import (
+    CaseIn,
+    CaseOut,
+    CaseStatus,
+    CaseSummary,
+    DocumentOut,
+    OfficerCaseInfo,
+    OfficerCaseOut,
+    QueueItem,
+    Role,
+)
+from app.services import case_service, document_service
 from app.services.case_service import CaseNotEditable, CaseNotFound
 
 router = APIRouter(prefix="/api", tags=["cases"])
@@ -73,3 +83,28 @@ def get_case(
 @router.get("/work-queue", response_model=list[QueueItem])
 def get_work_queue(user: User = Depends(officer_only), db: DbSession = Depends(get_db)):
     return case_service.work_queue(db)
+
+
+@router.get("/work-queue/{case_id}", response_model=OfficerCaseOut)
+def get_work_queue_case(
+    case_id: uuid.UUID,
+    user: User = Depends(officer_only),
+    db: DbSession = Depends(get_db),
+):
+    try:
+        case, applicant_name = case_service.get_for_officer(db, case_id)
+    except CaseNotFound:
+        raise HTTPException(status_code=404, detail="Case not found") from None
+    return OfficerCaseOut(
+        case=OfficerCaseInfo(
+            id=case.id,
+            reference_number=case.reference_number,
+            status=CaseStatus(case.status),
+            deceased_name=case.deceased_name,
+            deceased_ic=case.deceased_ic,
+            applicant_name=applicant_name,
+        ),
+        documents=[
+            DocumentOut.model_validate(d) for d in document_service.list_documents(db, case.id)
+        ],
+    )

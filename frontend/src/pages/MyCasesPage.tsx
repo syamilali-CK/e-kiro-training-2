@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { listCases } from '../api/cases'
 import { CaseForm } from '../cases/CaseForm'
@@ -60,7 +61,13 @@ export function MyCasesPage() {
                         {c.deceased_name}
                       </button>
                     ) : (
-                      c.deceased_name
+                      <Link
+                        to="/my-cases/$caseId"
+                        params={{ caseId: c.id }}
+                        className="text-blue-700 underline"
+                      >
+                        {c.deceased_name}
+                      </Link>
                     )}
                   </td>
                   <td className="p-2">{c.status_label || STATUS_LABELS[c.status]}</td>

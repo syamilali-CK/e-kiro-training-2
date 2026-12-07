@@ -267,6 +267,78 @@ class QueueItem(_HasStatus):
     submitted_at: datetime
 
 
+# --------------------------------------------------------------------------- documents
+
+DOCUMENT_TYPE_LABELS: dict[str, str] = {
+    "death_certificate": "Death certificate",
+    "ic_copy": "IC copy",
+    "other": "Other",
+}
+
+FIELD_LABELS: dict[str, str] = {
+    "full_name": "Full name",
+    "ic_number": "IC number",
+    "date_of_death": "Date of death",
+    "place_of_death": "Place of death",
+}
+
+EXTRACTION_FAILED_NOTICE = "Extraction failed, officer to review"
+
+
+class FieldOut(_Out):
+    field_name: str
+    value: str
+    source_text: str
+    confidence: str
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def label(self) -> str:
+        return FIELD_LABELS.get(self.field_name, self.field_name)
+
+
+class FlagOut(_Out):
+    kind: str
+    field_name: str
+    message: str
+
+
+class DocumentOut(_Out):
+    """Document with extracted fields and flags. Carries no storage name or uploader id."""
+
+    id: uuid.UUID
+    case_id: uuid.UUID
+    document_type: str
+    original_filename: str
+    uploaded_at: datetime
+    extraction_status: str = "extracted"
+    fields: list[FieldOut] = []
+    flags: list[FlagOut] = []
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def extraction_notice(self) -> str | None:
+        return EXTRACTION_FAILED_NOTICE if self.extraction_status == "failed" else None
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def document_type_label(self) -> str:
+        return DOCUMENT_TYPE_LABELS.get(self.document_type, self.document_type)
+
+
+class OfficerCaseInfo(_HasStatus):
+    id: uuid.UUID
+    reference_number: str | None = None
+    deceased_name: str
+    deceased_ic: str | None = None
+    applicant_name: str
+
+
+class OfficerCaseOut(_Out):
+    case: OfficerCaseInfo
+    documents: list[DocumentOut] = []
+
+
 # --------------------------------------------------------------------------- auth
 
 

@@ -1,0 +1,521 @@
+{
+  "pbtResults": {
+    "2.2 Write property test for the place of death rule": {
+      "status": "passed",
+      "lastRunTimestamp": 1796657608141
+    },
+    "1.2 Write property test for Bedrock settings validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796657618561
+    },
+    "2.3 Write property test that original-field Flags are unchanged": {
+      "status": "passed",
+      "lastRunTimestamp": 1796657867836
+    },
+    "3.4 Write property test for valid model answers": {
+      "status": "passed",
+      "lastRunTimestamp": 1796659059067
+    },
+    "3.6 Write property test for the input guards": {
+      "status": "passed",
+      "lastRunTimestamp": 1796659067682
+    },
+    "3.3 Write property test for provider selection": {
+      "status": "passed",
+      "lastRunTimestamp": 1796659090229
+    },
+    "3.5 Write property test for invalid model answers": {
+      "status": "passed",
+      "lastRunTimestamp": 1796659094438
+    },
+    "5.5 Write property test for leak-free logs and responses": {
+      "status": "passed",
+      "lastRunTimestamp": 1796661876144
+    },
+    "5.4 Write property test for failed Documents": {
+      "status": "passed",
+      "lastRunTimestamp": 1796662047480
+    }
+  },
+  "executionHistory": {
+    "1.1 Add Bedrock settings and the provider switch": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656691690
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656710982
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657498256
+      }
+    ],
+    "1.2 Write property test for Bedrock settings validation": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656692060
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657510388
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657696243
+      }
+    ],
+    "2.1 Add the `place_of_death` rule and the \"unreadable\" Flag": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656692263
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656711433
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657498778
+      }
+    ],
+    "2.2 Write property test for the place of death rule": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656692427
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657510901
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657695229
+      }
+    ],
+    "2.3 Write property test that original-field Flags are unchanged": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656692587
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657703690
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657896476
+      }
+    ],
+    "2.4 Add the model changes, migration and schema fields": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656692892
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656712269
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657499526
+      }
+    ],
+    "2.5 Write migration test": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656693217
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657704444
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657897531
+      }
+    ],
+    "3.1 Create the extractor interface and selector": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656693465
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657508278
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657692743
+      }
+    ],
+    "3.2 Implement the Bedrock client factory and extractor": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656693782
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657906092
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658813119
+      }
+    ],
+    "3.3 Write property test for provider selection": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656694030
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658987539
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796659114627
+      }
+    ],
+    "3.4 Write property test for valid model answers": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656694324
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658988273
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796659115261
+      }
+    ],
+    "3.5 Write property test for invalid model answers": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656694693
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658989080
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796659116169
+      }
+    ],
+    "3.6 Write property test for the input guards": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656694937
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658990343
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796659117629
+      }
+    ],
+    "3.7 Write example tests for the switch and the request": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656695271
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658824067
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658986803
+      }
+    ],
+    "4. Checkpoint: extractor and Check_Engine": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656695727
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796659126709
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661628967
+      }
+    ],
+    "5.1 Add the extraction failure log helper": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656696008
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657509026
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657694651
+      }
+    ],
+    "5.2 Use the selected extractor in the document service": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656696236
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661629674
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661724468
+      }
+    ],
+    "5.3 Run the upload in a worker thread": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656696490
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661729097
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661800203
+      }
+    ],
+    "5.4 Write property test for failed Documents": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656696789
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661807192
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796662063299
+      }
+    ],
+    "5.5 Write property test for leak-free logs and responses": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656697102
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661807908
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796662064672
+      }
+    ],
+    "5.6 Write end-to-end example tests": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656697526
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661809345
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796662065020
+      }
+    ],
+    "6.1 Add the TRN-0002 sample": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656697751
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656713052
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657500111
+      }
+    ],
+    "6.2 Write smoke tests for files and configuration": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656697997
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796661809650
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796662066295
+      }
+    ],
+    "7.1 Show failed extraction, place of death and the unreadable Flag": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656698292
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657509521
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657693760
+      }
+    ],
+    "7.2 Write component tests": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656698513
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657906803
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658814241
+      }
+    ],
+    "8. Final checkpoint": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796656698895
+      },
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796662072650
+      }
+    ],
+    "1. Configuration and environment": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657696585
+      }
+    ],
+    "2. Check_Engine, data model and API schema": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796657897990
+      }
+    ],
+    "7. Frontend display": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796658814949
+      }
+    ],
+    "3. Extractor interface and Bedrock extractor": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796659118238
+      }
+    ],
+    "5. Integrate with the upload flow": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796662065377
+      }
+    ],
+    "6. Sample data and documentation": [
+      {
+        "executionId": "fb0ba5eb-8d75-44ae-9e3c-ff1f6c3559ef",
+        "chatSessionId": "sess_be0d5af5-84c5-47fc-8dc1-73e8bac46cff",
+        "timestamp": 1796662066501
+      }
+    ]
+  }
+}
