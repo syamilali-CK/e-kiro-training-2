@@ -236,7 +236,8 @@ class BedrockExtractor:
                 modelId=self._settings.BEDROCK_MODEL_ID,
                 system=[{"text": system}],
                 messages=[{"role": "user", "content": content}],
-                inferenceConfig={"maxTokens": max_tokens, "temperature": 0},
+                # No temperature: Claude Haiku 5.5 rejects it as deprecated.
+                inferenceConfig={"maxTokens": max_tokens},
                 toolConfig={
                     "tools": [
                         {

@@ -50,3 +50,17 @@ Entries about what went wrong during development, why, the fix, and a suggested 
 - Why: I assumed the extraction code logs the exception. It catches the failure and sets `failed` silently. I had not checked the code.
 - Fix: asked the user to check the provider, model and region values and whether the key is set (names only) inside the container. Offered to add logging of the exception class and error code only.
 - Suggested steering rule: any failure path that sets a `failed` status must log the exception class and error code, never document text, IC numbers or keys.
+
+## 2026-12-08 - Correction: extraction failures are logged, but not visible
+- Working on: the same failed-extraction diagnosis (Bedrock provider).
+- What went wrong: my earlier lesson says the extraction code fails silently. That was wrong. `document_service.py` calls `log_extraction_failed`, which logs a reason code on the `app.documents` logger at INFO.
+- Why: I made the claim without reading the code. The line probably does not reach the container logs because only uvicorn's own logging is configured to print. This is unconfirmed.
+- Fix: read `logging_utils.py` and `document_service.py`, then told the user. Offered to make the `app.documents` INFO lines print in `docker compose logs backend`.
+- Suggested steering rule: read the code path before telling the user what the logs will or will not show.
+
+## 2026-12-08 - Bedrock extraction failed: temperature rejected by Haiku 5.5
+- Working on: image extractions stuck at `extraction_status: failed` with `BEDROCK_MODEL_ID=global.anthropic.claude-haiku-5-5`.
+- What went wrong: every Converse call sent `inferenceConfig.temperature = 0`. Bedrock returned `ValidationException: temperature is deprecated for this model`. The extractor maps all Bedrock errors to `provider_error`, so the cause was hidden.
+- Why: the bedrock-extraction design copied `temperature: 0` from older Claude models. A plain text test call without it passed, which hid the problem until I replayed the real request settings.
+- Fix: removed `temperature` from `_converse` in `bedrock_extractor.py`. Not yet re-tested with a real upload.
+- Suggested steering rule: when switching `BEDROCK_MODEL_ID`, replay the exact production request settings (inference config and tool config) once and read the raw AWS error before assuming the model works.
