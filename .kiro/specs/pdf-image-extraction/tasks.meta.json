@@ -1,0 +1,136 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add the dependencies": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699049205
+      },
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699067879
+      }
+    ],
+    "1.2 Implement `backend/app/services/visual_guards.py`": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699050077
+      }
+    ],
+    "1.3 Write property test for the guards": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699050589
+      }
+    ],
+    "2.1 Refactor the existing call without changing behaviour": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699050788
+      }
+    ],
+    "2.2 Add the visual branch": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699050930
+      }
+    ],
+    "2.3 Add `parse_visual_response(response)`": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699051054
+      }
+    ],
+    "2.4 Write property test for the request shape": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699051201
+      }
+    ],
+    "2.5 Write property test for the transcription check": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699051598
+      }
+    ],
+    "3. Checkpoint": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699052159
+      }
+    ],
+    "4.1 Implement the Sample_Generator": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699052763
+      }
+    ],
+    "4.2 Generate and add the samples and expected files": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699053242
+      }
+    ],
+    "4.3 Update `sample-data/README.md`": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699053621
+      }
+    ],
+    "4.4 Write sample smoke tests": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699053996
+      }
+    ],
+    "5.1 Write end-to-end example tests": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699054621
+      }
+    ],
+    "5.2 Write property test for failed visual Documents": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699055300
+      }
+    ],
+    "5.3 Write property test for log safety": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699055916
+      }
+    ],
+    "6. Final checkpoint": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699056547
+      }
+    ],
+    "7. Live check with real Bedrock (manual, by the user)": [
+      {
+        "executionId": "f4f7ddd9-51b1-4f3e-8445-4bb9b2857bbd",
+        "chatSessionId": "sess_4ef6a8d1-ad63-431d-b805-15fd8d8a45d5",
+        "timestamp": 1796699057167
+      }
+    ]
+  }
+}

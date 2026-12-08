@@ -141,7 +141,7 @@ Rules for every task:
     - Cover: the failed card, the unreadable row with its badge, the "Place of death" label, the absence of approve, reject, edit and dismiss controls, identical output for applicant and officer views, and a Document with no `extraction_status` rendering as before
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8_
 
-- [-] 8. Final checkpoint
+- [x] 8. Final checkpoint
   - Run `docker compose exec -T backend pytest` and `docker compose exec -T frontend npm run test -- --run`. Confirm no existing test file changed (`git diff --stat` on `backend/tests` and `frontend/src` test files shows additions only). Ask the user if questions arise.
 
 ## Notes
