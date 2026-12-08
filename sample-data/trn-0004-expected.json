@@ -1,0 +1,10 @@
+{
+  "file": "trn-0004-ic-copy-photo.png",
+  "document_type": "ic_copy",
+  "transcription": "FICTIONAL - TRAINING ONLY\nIDENTITY CARD (SPECIMEN)\nName: ABDUL RAHMAN BIN YUSOF\nIC No: 500101-14-1234",
+  "fields": {
+    "full_name": { "value": "Abdul Rahman bin Yusof", "source_text": "Name: ABDUL RAHMAN BIN YUSOF", "confidence": "High" },
+    "ic_number": { "value": "500101-14-1234", "source_text": "IC No: 500101-14-1234", "confidence": "High" }
+  },
+  "expected_flags": []
+}

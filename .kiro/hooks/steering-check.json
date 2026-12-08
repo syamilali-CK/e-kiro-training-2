@@ -1,13 +1,13 @@
-﻿{
-    "version":  "v1",
-    "then":  {
-                 "prompt":  "Review the work just done in the spec task that finished. Read every file in .kiro/steering/ and check the changes against each rule in them. Report: (1) each rule broken, naming the file, the rule and where it was broken; (2) any new or changed code that has no matching test. If nothing is broken and every change has a test, say so in one line. This is a read-only check: report only, and do not edit, create or delete any file.",
-                 "type":  "askAgent"
-             },
-    "description":  "After each spec task, report steering rules broken and new code without tests. Report only.",
-    "when":  {
-                 "type":  "postTaskExecution"
-             },
-    "name":  "Steering check",
-    "enabled":  true
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Steering check",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the work just done in the spec task that finished. Read every file in .kiro/steering/ and check the changes against each rule in them. Report: (1) each rule broken, naming the steering file, the rule and where it was broken; (2) any new or changed code that has no matching test. If nothing is broken and every change has a test, say so in one line. This is a read-only check: report only, and do not edit, create or delete any file."
+      }
+    }
+  ]
 }

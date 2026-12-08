@@ -1,13 +1,13 @@
-﻿{
-    "version":  "v1",
-    "then":  {
-                 "prompt":  "Look at the response you just finished and decide whether to write anything. Write only what applies.\n1. If something went wrong (failing test, error, wrong assumption, a steering rule broken, a retry): append an entry to docs/journal/lessons.md with the date, what was being worked on, what went wrong, why, the fix, and a suggested steering rule. Only suggest a rule; never edit anything in .kiro/steering/.\n2. If something changed that deployment needs (environment variables, database migrations, dependencies, ports, Docker or devcontainer changes, seed data, manual steps): append an entry under the \u0027Unreleased\u0027 heading in docs/deployment-notes.md.\n3. If neither applies, write nothing and make no edits.\nAlways append; never rewrite or delete earlier entries. Never write secret values (passwords, tokens, keys), only variable names. Keep each entry under 8 lines.",
-                 "type":  "askAgent"
-             },
-    "description":  "When Kiro finishes a response, log lessons and deployment-relevant changes, only if they apply.",
-    "when":  {
-                 "type":  "agentStop"
-             },
-    "name":  "Dev journal",
-    "enabled":  true
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Dev journal",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Look at the response you just finished and decide whether to write anything. Write only what applies.\n1. If something went wrong (failing test, error, wrong assumption, a steering rule broken, a retry): append an entry to docs/journal/lessons.md with the date, what was being worked on, what went wrong, why, the fix, and a suggested steering rule. Only suggest a rule; never edit anything in .kiro/steering/.\n2. If something changed that deployment needs (environment variables, database migrations, dependencies, ports, Docker or devcontainer changes, seed data, manual steps): append an entry under the 'Unreleased' heading in docs/deployment-notes.md.\n3. If neither applies, write nothing and make no edits.\nAlways append; never rewrite or delete earlier entries. Never write secret values (passwords, tokens, keys), only variable names. Keep each entry under 8 lines."
+      }
+    }
+  ]
 }

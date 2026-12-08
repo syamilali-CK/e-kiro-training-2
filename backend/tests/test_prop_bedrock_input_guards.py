@@ -26,12 +26,22 @@ _text = st.text(alphabet="abcdefghij klmn\n", max_size=200)
 # Extensions that do not end in ".txt" in any letter case.
 _bad_ext = st.sampled_from([".pdf", ".png", ".jpg", ".docx", ".json", ".txt.pdf", ".tx", ".text", ""])
 
+def _is_invalid_utf8(data: bytes) -> bool:
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return True
+    return False
+
+
 # Bytes that can never be valid UTF-8 (0xFF, 0xFE, lone continuation bytes), mixed with ASCII.
 _invalid_utf8 = st.tuples(
     st.binary(max_size=50),
     st.sampled_from([b"\xff", b"\xfe", b"\x80", b"\xc3\x28", b"\xe2\x82"]),
     st.binary(max_size=50),
-).map(lambda t: t[0].replace(b"\xff", b"a") + t[1] + b"(" + t[2].replace(b"\xff", b"a"))
+).map(lambda t: t[0].replace(b"\xff", b"a") + t[1] + b"(" + t[2].replace(b"\xff", b"a")).filter(
+    _is_invalid_utf8
+)
 
 
 def _extract(harness, filename: str, content: bytes):

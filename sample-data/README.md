@@ -53,3 +53,36 @@ Steps:
 With `EXTRACTION_PROVIDER=mock` (the default) this file returns no fields, like any file name with no entry in `expected-fields.json`, so every required field is flagged "missing".
 
 The model's reading is not deterministic. The Source_Text wording can differ slightly between runs, but it always stays inside the document text.
+
+## TRN-0003 and TRN-0004: scanned PDF and photo (Bedrock)
+
+These scenarios need the optional Bedrock extractor. `trn-0003-death-certificate-scan.pdf` is a one-page scanned certificate (an image with no text layer). `trn-0004-ic-copy-photo.png` is a photo of a fictional identity card. Both are marked `FICTIONAL - TRAINING ONLY`. On TRN-0003 the place of death is covered by a smudge on purpose.
+
+| Item | TRN-0003 | TRN-0004 |
+|---|---|---|
+| Case to register | The same case as above (Abdul Rahman bin Yusof, 500101-14-1234) | The same case |
+| File | `trn-0003-death-certificate-scan.pdf` | `trn-0004-ic-copy-photo.png` |
+| Document type | Death certificate | IC copy |
+| Expected fields | Three: name, IC number, date of death | Two: name, IC number |
+| Expected flag | unreadable `place_of_death` | none |
+| Expected details | `trn-0003-expected.json` | `trn-0004-expected.json` |
+
+Steps:
+
+1. In `.env`, set `EXTRACTION_PROVIDER=bedrock` and the Bedrock variables (`AWS_BEARER_TOKEN_BEDROCK`, `AWS_REGION`, `BEDROCK_MODEL_ID`). Also set `BEDROCK_TIMEOUT_SECONDS=60`, because reading an image takes longer than reading text. Never commit `.env` or write the key anywhere else.
+2. Restart the backend: `docker compose up -d backend`.
+3. Register and submit the case above.
+4. Upload `trn-0003-death-certificate-scan.pdf` as "Death certificate". Expect three read fields with their Source_Text, and an "Unreadable" flag on place of death.
+5. Upload `trn-0004-ic-copy-photo.png` as "IC copy". Expect two read fields with their Source_Text and no flag.
+
+With `EXTRACTION_PROVIDER=mock` (the default) both files return no fields, like any file name with no entry in `expected-fields.json`, so every required field is flagged "missing".
+
+The model's reading is not deterministic. The Source_Text wording can differ slightly between runs, but it always stays inside the text the model read from the file.
+
+The two sample files are generated, not drawn by hand. To regenerate them (only needed if a sample changes), run:
+
+```
+docker compose run --rm --no-deps -v ./sample-data:/out backend python -m app.tools.generate_trn_samples /out
+```
+
+The existing placeholder PDF and image samples in the Files table (`.pdf`, `.jpg`, `.png`) are not real files. Under `EXTRACTION_PROVIDER=bedrock` they fail with "Extraction failed, officer to review". Use them with `mock`.

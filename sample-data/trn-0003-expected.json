@@ -1,0 +1,12 @@
+{
+  "file": "trn-0003-death-certificate-scan.pdf",
+  "document_type": "death_certificate",
+  "transcription": "FICTIONAL - TRAINING ONLY\nCERTIFICATE OF DEATH\nName of deceased: ABDUL RAHMAN BIN YUSOF\nIC No: 500101-14-1234\nDate of death: 14 March 2026\nPlace of death:",
+  "fields": {
+    "full_name": { "value": "Abdul Rahman bin Yusof", "source_text": "Name of deceased: ABDUL RAHMAN BIN YUSOF", "confidence": "High" },
+    "ic_number": { "value": "500101-14-1234", "source_text": "IC No: 500101-14-1234", "confidence": "High" },
+    "date_of_death": { "value": "2026-03-14", "source_text": "Date of death: 14 March 2026", "confidence": "High" },
+    "place_of_death": { "value": "", "source_text": "Place of death:", "confidence": "Low" }
+  },
+  "expected_flags": [ { "kind": "unreadable", "field": "place_of_death" } ]
+}
