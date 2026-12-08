@@ -1,0 +1,80 @@
+[
+  {
+    "file": "01-death-certificate-clean-scan.pdf",
+    "document_type": "death_certificate",
+    "expected_flags": [],
+    "what": "Clean scanned certificate (image-only PDF). Everything matches the case.",
+    "bytes": 229431
+  },
+  {
+    "file": "02-death-certificate-name-mismatch-photo.jpg",
+    "document_type": "death_certificate",
+    "expected_flags": [
+      {
+        "kind": "mismatch",
+        "field": "full_name"
+      }
+    ],
+    "what": "Phone photo. The name on the certificate is a different person.",
+    "bytes": 220103
+  },
+  {
+    "file": "03-death-certificate-missing-date-scan.pdf",
+    "document_type": "death_certificate",
+    "expected_flags": [
+      {
+        "kind": "missing",
+        "field": "date_of_death"
+      }
+    ],
+    "what": "Scanned certificate with the date of death left blank.",
+    "bytes": 223664
+  },
+  {
+    "file": "04-death-certificate-smudged-place-photo.jpg",
+    "document_type": "death_certificate",
+    "expected_flags": [
+      {
+        "kind": "unreadable",
+        "field": "place_of_death"
+      }
+    ],
+    "what": "Phone photo. The place of death is smudged and cannot be read.",
+    "bytes": 212042
+  },
+  {
+    "file": "05-ic-copy-clean.png",
+    "document_type": "ic_copy",
+    "expected_flags": [],
+    "what": "Clear IC copy. Name and IC number match the case.",
+    "bytes": 88310
+  },
+  {
+    "file": "06-ic-copy-ic-mismatch-photo.jpg",
+    "document_type": "ic_copy",
+    "expected_flags": [
+      {
+        "kind": "mismatch",
+        "field": "ic_number"
+      }
+    ],
+    "what": "Phone photo of an IC with a different IC number.",
+    "bytes": 126834
+  },
+  {
+    "file": "07-ic-copy-blurry-photo.jpg",
+    "document_type": "ic_copy",
+    "expected_flags": [
+      {
+        "kind": "uncertain",
+        "field": "full_name"
+      },
+      {
+        "kind": "uncertain",
+        "field": "ic_number"
+      }
+    ],
+    "what": "Dark, blurry, low-resolution photo. Bedrock should give Low confidence (or fail). Results vary most on this one.",
+    "bytes": 10962
+  }
+]

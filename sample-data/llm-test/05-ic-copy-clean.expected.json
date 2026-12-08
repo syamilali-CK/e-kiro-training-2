@@ -1,0 +1,18 @@
+{
+  "file": "05-ic-copy-clean.png",
+  "document_type": "ic_copy",
+  "fields": {
+    "full_name": {
+      "value": "Abdul Rahman bin Yusof",
+      "source_text": "ABDUL RAHMAN BIN YUSOF",
+      "confidence": "High"
+    },
+    "ic_number": {
+      "value": "500101-14-1234",
+      "source_text": "500101-14-1234",
+      "confidence": "High"
+    }
+  },
+  "expected_flags": [],
+  "note": "Expected values for Bedrock. The model may word source_text or confidence a little differently."
+}

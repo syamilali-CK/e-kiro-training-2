@@ -1,0 +1,23 @@
+{
+  "file": "06-ic-copy-ic-mismatch-photo.jpg",
+  "document_type": "ic_copy",
+  "fields": {
+    "full_name": {
+      "value": "Abdul Rahman bin Yusof",
+      "source_text": "ABDUL RAHMAN BIN YUSOF",
+      "confidence": "High"
+    },
+    "ic_number": {
+      "value": "600202-10-5678",
+      "source_text": "600202-10-5678",
+      "confidence": "High"
+    }
+  },
+  "expected_flags": [
+    {
+      "kind": "mismatch",
+      "field": "ic_number"
+    }
+  ],
+  "note": "Expected values for Bedrock. The model may word source_text or confidence a little differently."
+}

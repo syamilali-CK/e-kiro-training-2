@@ -1,0 +1,27 @@
+{
+  "file": "07-ic-copy-blurry-photo.jpg",
+  "document_type": "ic_copy",
+  "fields": {
+    "full_name": {
+      "value": "Abdul Rahman bin Yusof",
+      "source_text": "ABDUL RAHMAN BIN YUSOF",
+      "confidence": "Low"
+    },
+    "ic_number": {
+      "value": "500101-14-1234",
+      "source_text": "500101-14-1234",
+      "confidence": "Low"
+    }
+  },
+  "expected_flags": [
+    {
+      "kind": "uncertain",
+      "field": "full_name"
+    },
+    {
+      "kind": "uncertain",
+      "field": "ic_number"
+    }
+  ],
+  "note": "Expected values for Bedrock. The model may word source_text or confidence a little differently."
+}

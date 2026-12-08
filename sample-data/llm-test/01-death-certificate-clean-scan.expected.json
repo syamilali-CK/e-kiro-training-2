@@ -1,0 +1,28 @@
+{
+  "file": "01-death-certificate-clean-scan.pdf",
+  "document_type": "death_certificate",
+  "fields": {
+    "full_name": {
+      "value": "Abdul Rahman bin Yusof",
+      "source_text": "ABDUL RAHMAN BIN YUSOF",
+      "confidence": "High"
+    },
+    "ic_number": {
+      "value": "500101-14-1234",
+      "source_text": "500101-14-1234",
+      "confidence": "High"
+    },
+    "date_of_death": {
+      "value": "2026-03-14",
+      "source_text": "14 Mac 2026 / 14 March 2026",
+      "confidence": "High"
+    },
+    "place_of_death": {
+      "value": "Hospital Kuala Lumpur, Wilayah Persekutuan",
+      "source_text": "Hospital Kuala Lumpur, Wilayah Persekutuan",
+      "confidence": "High"
+    }
+  },
+  "expected_flags": [],
+  "note": "Expected values for Bedrock. The model may word source_text or confidence a little differently."
+}
